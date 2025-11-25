@@ -1,0 +1,22 @@
+<nav class="bg-white shadow">
+  <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center space-x-4">
+      <%= link_to "MyShop", root_path, class: "text-2xl font-bold" %>
+      <%= link_to "Categories", products_path, class: nav_link_class(products_path) %>
+    </div>
+
+    <div class="flex items-center space-x-4">
+      <%= form_with url: search_products_path, method: :get, local: true, class: "hidden sm:block" do |f| %>
+        <%= f.text_field :q, placeholder: "Search products...", class: "border rounded px-3 py-1" %>
+      <% end %>
+
+      <% if user_signed_in? %>
+        
+        <%= link_to "Logout", destroy_user_session_path, method: :delete, data: { turbo_method: :delete }, class: "px-3 py-1" %>
+      <% else %>
+        <%= link_to "Login", new_user_session_path, class: "px-3 py-1" %>
+        <%= link_to "Sign up", new_user_registration_path, class: "px-3 py-1" %>
+      <% end %>
+    </div>
+  </div>
+</nav>
