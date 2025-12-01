@@ -1,0 +1,19 @@
+<table>
+<tr>
+<% count=0 %>
+<% @sports_gallery.each do |sport|%>
+
+<% if (count % 3) == 0%>
+</tr>
+<tr>
+<% end %>
+<% count+=1 %>
+<td><%= image_tag sport.product_image ,:height=>"100",:width=>"100" %><br />
+<%= sport.name %><br />
+<%= sport.description %><br />
+Price : <%= sport.price %><br />
+<%= button_to 'Buy now', line_items_path(:store_id=>sport.id)%>
+ </td>
+<% end %>
+</tr>
+</table>

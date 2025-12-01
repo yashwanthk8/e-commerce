@@ -1,4 +1,9 @@
 Rails.application.routes.draw do
+  get "gallery/index"
+  resources :line_items
+  resources :carts
+  resources :stores
+  get "admin/login"
   devise_for :users
   get "products/index"
   get "products/show"
@@ -16,6 +21,8 @@ Rails.application.routes.draw do
   # Defines the root path route ("/")
   # root "posts#index"
   root "products#index"
+  post "admin/login"
+  get "admin/logout"
 
 
   resources :products, only: %i[index show] do

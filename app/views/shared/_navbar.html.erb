@@ -18,5 +18,10 @@
         <%= link_to "Sign up", new_user_registration_path, class: "px-3 py-1" %>
       <% end %>
     </div>
+    <% if session[:admin] %>
+    <li><a href="/admin/logout" class="px-3 py-1">Admin Logout</a></li>
+    <% else %>
+    <li><a href="/admin/login" class="px-3 py-1">Admin Login</a></li>
+    <% end %>
   </div>
 </nav>
